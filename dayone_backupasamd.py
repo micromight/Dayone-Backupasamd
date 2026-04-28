@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Extract DayOne journal entries from the local app database into markdown files,
-organized by year directory, with media files in a media/ subdirectory.
+"""Dayone-Backupasamd — backup DayOne journal entries as standalone Markdown files.
+
+Reads directly from the local DayOne v2 app database and exports every entry
+as a self-contained .md file, organized by year directory, with all photos
+and videos copied alongside into a media/ subdirectory.
 
 Output structure:
   output/
@@ -10,8 +13,10 @@ Output structure:
   │       └── ab83f78e78f2ddd441bc987f8ab06a11.jpeg
   └── ...
 
-Reads directly from DayOne v2 SQLite at:
-  ~/Library/Group Containers/5U8NS4GX82.dayoneapp2/Data/Documents/DayOne.sqlite
+Data source (~/Library/Group Containers/5U8NS4GX82.dayoneapp2/Data/Documents/):
+  DayOne.sqlite  — entries, journals, tags, attachments
+  DayOnePhotos/  — full-size photos + Thumbnails/ fallback
+  DayOneVideos/  — video files
 
 Zero external dependencies — uses only Python 3 stdlib.
 """
@@ -406,7 +411,7 @@ def process_entries(entries, attachments_map, thumb_map, outdir, dry_run=False):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Extract DayOne journal entries into markdown files by year."
+        description="Dayone-Backupasamd — backup DayOne journal entries as Markdown files by year."
     )
     parser.add_argument(
         "-j", "--journal",
