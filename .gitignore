@@ -1,0 +1,5 @@
+dayone0427.zip
+dayone_output/
+split_output/
+*.pyc
+__pycache__/
